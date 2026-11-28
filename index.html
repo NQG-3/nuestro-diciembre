@@ -2,324 +2,543 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nuestro diciembre ❤️</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuestro diciembre ❤️</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+<style>
+:root {
+  --cream: #fff8ee;
+  --pink: #f3d9d5;
+  --red: #bd6570;
+  --dark: #70464b;
+  --green: #718b75;
+  --gold: #e6bd77;
+}
 
-    body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: Georgia, serif;
-      color: #623e43;
-      background: #f9eee8;
-      background-image:
-        radial-gradient(#e9c9c5 1px, transparent 1px);
-      background-size: 24px 24px;
-    }
+* {
+  box-sizing: border-box;
+}
 
-    header {
-      text-align: center;
-      padding: 45px 15px 20px;
-    }
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Georgia, serif;
+  color: var(--dark);
+  background: var(--cream);
+  overflow-x: hidden;
+}
 
-    .subtitle {
-      color: #a56d72;
-      letter-spacing: 3px;
-      font-size: 12px;
-      text-transform: uppercase;
-    }
+.snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  overflow: hidden;
+}
 
-    h1 {
-      font-size: clamp(38px, 8vw, 65px);
-      margin: 12px 0;
-      color: #a94f61;
-    }
+.flake {
+  position: absolute;
+  top: -20px;
+  color: white;
+  font-size: 15px;
+  opacity: .8;
+  animation: fall linear infinite;
+}
 
-    .intro {
-      font-size: 16px;
-      line-height: 1.7;
-    }
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
 
-    .decoration {
-      font-size: 35px;
-      margin: 12px;
-    }
+header {
+  text-align: center;
+  padding: 45px 15px 20px;
+  position: relative;
+  z-index: 1;
+}
 
-    .calendar {
-      max-width: 760px;
-      margin: 25px auto 50px;
-      padding: 20px;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 13px;
-    }
+.small-title {
+  color: var(--red);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-size: 11px;
+}
 
-    .door {
-      border: 2px solid #e6bfc0;
-      border-radius: 17px;
-      min-height: 115px;
-      background: #fff9f3;
-      color: #a94f61;
-      cursor: pointer;
-      box-shadow: 0 5px 0 #e7c9c3;
-      transition: transform .2s, box-shadow .2s;
-      font-family: Georgia, serif;
-    }
+h1 {
+  font-size: clamp(40px, 8vw, 68px);
+  color: var(--red);
+  margin: 13px 0;
+  font-weight: normal;
+}
 
-    .door:not(:disabled):hover {
-      transform: translateY(-5px);
-      box-shadow: 0 10px 0 #e7c9c3;
-    }
+.subtitle {
+  line-height: 1.7;
+  font-size: 16px;
+  color: #966c6d;
+}
 
-    .door:disabled {
-      cursor: not-allowed;
-      opacity: .58;
-      background: #eadbd6;
-    }
+.heart {
+  color: var(--red);
+}
 
-    .number {
-      display: block;
-      font-size: 32px;
-      font-weight: bold;
-    }
+.village {
+  position: relative;
+  max-width: 900px;
+  height: 245px;
+  margin: 10px auto 0;
+  overflow: hidden;
+  border-radius: 35px;
+  background: linear-gradient(
+    #c9dce0 0%,
+    #e8e9df 72%,
+    #f7f1e9 72%
+  );
+  border: 5px solid white;
+  box-shadow: 0 8px 25px #9a737322;
+}
 
-    .door-icon {
-      display: block;
-      font-size: 25px;
-      margin-top: 5px;
-    }
+.moon {
+  position: absolute;
+  top: 23px;
+  right: 15%;
+  font-size: 38px;
+}
 
-    .door.opened {
-      background: #f2d5d3;
-      border-color: #c9828b;
-    }
+.star {
+  position: absolute;
+  color: white;
+  font-size: 17px;
+}
 
-    footer {
-      text-align: center;
-      padding: 25px;
-      color: #a56d72;
-      font-size: 14px;
-    }
+.house {
+  position: absolute;
+  bottom: 42px;
+  font-size: 100px;
+  filter: drop-shadow(0 5px 3px #5552);
+}
 
-    /* Ventana de las sorpresas */
+.house.one {
+  left: 10%;
+}
 
-    .overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(57, 34, 39, .65);
-      z-index: 10;
-      justify-content: center;
-      align-items: center;
-      padding: 18px;
-    }
+.house.two {
+  left: 38%;
+  bottom: 35px;
+  font-size: 125px;
+}
 
-    .overlay.visible {
-      display: flex;
-    }
+.house.three {
+  right: 8%;
+}
 
-    .letter {
-      position: relative;
-      background: #fff8f0;
-      width: 100%;
-      max-width: 430px;
-      padding: 35px 25px;
-      border-radius: 22px;
-      text-align: center;
-      box-shadow: 0 15px 50px #39222755;
-      animation: appear .3s ease;
-    }
+.tree {
+  position: absolute;
+  bottom: 28px;
+  font-size: 65px;
+}
 
-    @keyframes appear {
-      from {
-        transform: scale(.85);
-        opacity: 0;
-      }
-      to {
-        transform: scale(1);
-        opacity: 1;
-      }
-    }
+.tree.one { left: 2%; }
+.tree.two { right: 2%; }
 
-    .letter h2 {
-      color: #a94f61;
-      font-size: 27px;
-    }
+.village-text {
+  position: absolute;
+  bottom: 10px;
+  width: 100%;
+  text-align: center;
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #8b7773;
+}
 
-    .letter p {
-      line-height: 1.8;
-      white-space: pre-line;
-    }
+.calendar-heading {
+  text-align: center;
+  margin: 38px 15px 18px;
+}
 
-    .close {
-      border: none;
-      border-radius: 30px;
-      background: #b65c70;
-      color: white;
-      padding: 12px 25px;
-      cursor: pointer;
-      font-size: 15px;
-      margin-top: 15px;
-    }
+.calendar-heading h2 {
+  color: var(--red);
+  font-weight: normal;
+  font-size: 26px;
+  margin-bottom: 5px;
+}
 
-    @media (max-width: 480px) {
-      .calendar {
-        gap: 9px;
-        padding: 12px;
-      }
+.calendar-heading p {
+  color: #a1837c;
+  font-size: 14px;
+}
 
-      .door {
-        min-height: 90px;
-      }
+.calendar {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 15px 20px 45px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  position: relative;
+  z-index: 2;
+}
 
-      .number {
-        font-size: 27px;
-      }
-    }
-  </style>
+.door {
+  min-height: 125px;
+  position: relative;
+  border: 2px solid #e8c5bd;
+  border-radius: 20px 20px 17px 17px;
+  background: #fffdf8;
+  color: var(--dark);
+  cursor: pointer;
+  box-shadow: 0 6px 0 #e9d1c9;
+  transition: .25s;
+  font-family: Georgia, serif;
+}
+
+.door:not(:disabled):hover {
+  transform: translateY(-7px) rotate(-2deg);
+  box-shadow: 0 12px 0 #e9d1c9;
+}
+
+.door:disabled {
+  cursor: not-allowed;
+  opacity: .72;
+  background: #e9e4dc;
+  border-color: #d7d0c6;
+  box-shadow: 0 6px 0 #d9d2c8;
+}
+
+.door.opened {
+  background: #f5dfda;
+}
+
+.door-number {
+  display: block;
+  font-size: 34px;
+  color: var(--red);
+  margin-bottom: 7px;
+}
+
+.door-icon {
+  font-size: 30px;
+}
+
+.door-label {
+  display: block;
+  font-size: 11px;
+  margin-top: 5px;
+  color: #987b76;
+}
+
+footer {
+  text-align: center;
+  padding: 15px 15px 45px;
+  color: #a17b78;
+  font-size: 14px;
+}
+
+.overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #49363a99;
+  z-index: 20;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.overlay.visible {
+  display: flex;
+}
+
+.letter {
+  background: var(--cream);
+  border: 5px solid white;
+  border-radius: 25px;
+  padding: 35px 25px;
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+  box-shadow: 0 15px 50px #33212655;
+  animation: pop .35s ease;
+}
+
+@keyframes pop {
+  from {
+    transform: scale(.8) rotate(-4deg);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1) rotate(0);
+    opacity: 1;
+  }
+}
+
+.letter-icon {
+  font-size: 48px;
+}
+
+.letter h2 {
+  color: var(--red);
+  font-size: 27px;
+  font-weight: normal;
+}
+
+.letter p {
+  white-space: pre-line;
+  line-height: 1.9;
+  color: #79575a;
+}
+
+.close {
+  background: var(--red);
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 12px 25px;
+  margin-top: 15px;
+  cursor: pointer;
+  font-family: Georgia, serif;
+}
+
+@media(max-width: 480px) {
+  header {
+    padding-top: 30px;
+  }
+
+  .village {
+    height: 190px;
+    margin: 5px 12px;
+  }
+
+  .house {
+    font-size: 75px;
+  }
+
+  .house.two {
+    font-size: 95px;
+  }
+
+  .tree {
+    font-size: 45px;
+  }
+
+  .calendar {
+    gap: 10px;
+    padding: 12px 13px 35px;
+  }
+
+  .door {
+    min-height: 100px;
+  }
+
+  .door-number {
+    font-size: 28px;
+  }
+
+  .door-icon {
+    font-size: 25px;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <header>
-    <div class="decoration">❄️ 🎄 ✨</div>
+<div class="snow" id="snow"></div>
 
-    <div class="subtitle">Una pequeña sorpresa para ti</div>
+<header>
+  <div class="small-title">Una pequeña sorpresa para ti</div>
+  <h1>Nuestro diciembre <span class="heart">♥</span></h1>
 
-    <h1>Nuestro diciembre ❤️</h1>
-
-    <p class="intro">
-      24 días, 24 sorpresas.<br>
-      Porque cualquier día es especial si estoy contigo.
-    </p>
-  </header>
-
-  <main>
-    <div class="calendar" id="calendar"></div>
-  </main>
-
-  <footer>
-    Hecho con muchísimo amor, para ti. ❤️
-  </footer>
-
-  <!-- Ventana emergente -->
-
-  <div class="overlay" id="overlay">
-    <div class="letter">
-      <div style="font-size:35px">💌</div>
-      <h2 id="modalTitle"></h2>
-      <p id="modalMessage"></p>
-      <button class="close" onclick="closeModal()">
-        Cerrar ❤️
-      </button>
-    </div>
+  <div class="subtitle">
+    24 días, 24 sorpresas.<br>
+    Una historia que me encanta vivir contigo.
   </div>
+</header>
 
-  <script>
-    // CAMBIA A TRUE PARA PROBAR TODOS LOS DÍAS
-    const DEMO_MODE = false;
+<!-- Nuestro pequeño pueblo navideño -->
 
-    // Aquí personalizaremos las 24 sorpresas
-    const surprises = [
-      {
-        title: "¡Comienza nuestra aventura!",
-        message: "Bienvenida a nuestro pequeño calendario. He preparado algo especial para ti. Espero que disfrutes cada día. Te quiero ❤️",
-        icon: "💌"
-      },
-      {
-        title: "Un recuerdo",
-        message: "Aquí pondremos una de nuestras fotografías favoritas y la historia que hay detrás de ella.",
-        icon: "📸"
-      },
-      {
-        title: "Una carta para ti",
-        message: "Aquí te escribiré algo que quizás no te digo tantas veces como debería. Eres una persona increíble y me encanta tenerte en mi vida.",
-        icon: "💌"
-      },
-      {
-        title: "Un pequeño regalo",
-        message: "Vale por un masaje hecho con mucho amor. Canjeable cuando quieras. ❤️",
-        icon: "🎁"
-      },
-      {
-        title: "Nuestro reto",
-        message: "Reto: dime cuál ha sido tu recuerdo favorito de este año conmigo. ¡No vale repetir respuesta!",
-        icon: "🎮"
-      },
-      {
-        title: "Nuestra canción",
-        message: "Aquí pondremos una canción especial para nosotros.",
-        icon: "🎵"
-      }
-    ];
+<div class="village">
+  <div class="moon">🌙</div>
+  <span class="star" style="top:25px;left:15%">✦</span>
+  <span class="star" style="top:65px;left:33%">✧</span>
+  <span class="star" style="top:35px;left:60%">✦</span>
+  <span class="star" style="top:85px;right:28%">✧</span>
 
-    // Completar los días que faltan
-    const allDays = Array.from({ length: 24 }, (_, i) => {
-      return surprises[i] || {
-        title: "Una sorpresa para ti",
-        message: "Estoy preparando algo muy especial para este día. ❤️",
-        icon: "🎀"
-      };
-    });
+  <div class="tree one">🌲</div>
+  <div class="house one">🏠</div>
+  <div class="house two">🏡</div>
+  <div class="house three">🏠</div>
+  <div class="tree two">🎄</div>
 
-    const calendar = document.getElementById("calendar");
+  <div class="village-text">
+    NUESTRO PEQUEÑO RINCÓN DE NAVIDAD
+  </div>
+</div>
 
-    function isUnlocked(day) {
-      if (DEMO_MODE) return true;
+<div class="calendar-heading">
+  <h2>Un regalito para cada día 🎁</h2>
+  <p>Abre una nueva sorpresa cada día de diciembre</p>
+</div>
 
-      const today = new Date();
-      const unlockDate = new Date(2026, 11, day);
-      today.setHours(0, 0, 0, 0);
+<div class="calendar" id="calendar"></div>
 
-      return today >= unlockDate;
+<footer>
+  Hecho con todo mi amor, especialmente para ti.
+  <div style="font-size:25px;margin-top:12px">♥</div>
+</footer>
+
+<!-- Ventana de sorpresas -->
+
+<div class="overlay" id="overlay">
+  <div class="letter">
+    <div class="letter-icon" id="modalIcon">💌</div>
+    <h2 id="modalTitle"></h2>
+    <p id="modalMessage"></p>
+    <button class="close" onclick="closeModal()">
+      Cerrar con un beso ❤️
+    </button>
+  </div>
+</div>
+
+<script>
+
+// MODO PRUEBA: true = todos los días abiertos
+// MODO FINAL: false = solo fechas correspondientes
+
+const DEMO_MODE = true;
+
+// Aquí escribiremos nuestras sorpresas
+
+const surprises = [
+  {
+    title: "¡Bienvenida a nuestro diciembre!",
+    message: "He preparado este pequeño rincón para ti. Cada día encontrarás algo diferente, algún recuerdo, alguna sorpresa o simplemente algo que quiero decirte. Espero que te guste. Te quiero muchísimo ❤️",
+    icon: "💌"
+  },
+  {
+    title: "Un recuerdo nuestro",
+    message: "Hay momentos que me gustaría poder repetir mil veces. Este es uno de ellos. ❤️",
+    icon: "📸"
+  },
+  {
+    title: "Una carta para ti",
+    message: "Quiero recordarte lo especial que eres para mí. Gracias por hacer que hasta los días más normales tengan algo bonito.",
+    icon: "💌"
+  },
+  {
+    title: "Un vale especial",
+    message: "Vale por un masaje, abrazos ilimitados y todos los mimos que quieras. Canjeable cuando quieras.",
+    icon: "🎁"
+  },
+  {
+    title: "Nuestro pequeño juego",
+    message: "Pregunta: ¿Cuál crees que ha sido mi momento favorito contigo este año? ¡Tienes que adivinarlo!",
+    icon: "🎮"
+  },
+  {
+    title: "Nuestra canción",
+    message: "Hay canciones que dejan de ser canciones y se convierten en recuerdos. Esta es una de ellas. ❤️",
+    icon: "🎵"
+  }
+];
+
+const icons = [
+  "💌","📸","🎁","⭐","🎄","🎵",
+  "❤️","🎀","❄️","🏠","🧸","💝",
+  "🌟","📷","💌","🎁","🎮","🎶",
+  "❤️","✨","🎄","💗","💌","🎁"
+];
+
+const calendar = document.getElementById("calendar");
+
+function isUnlocked(day) {
+  if (DEMO_MODE) return true;
+
+  const today = new Date();
+  const date = new Date(2026, 11, day);
+  today.setHours(0,0,0,0);
+
+  return today >= date;
+}
+
+function createCalendar() {
+  for (let day = 1; day <= 24; day++) {
+    const unlocked = isUnlocked(day);
+    const button = document.createElement("button");
+
+    button.className = "door";
+    button.disabled = !unlocked;
+
+    const surprise = surprises[day - 1];
+
+    button.innerHTML = `
+      <span class="door-number">${day}</span>
+      <span class="door-icon">
+        ${unlocked ? icons[day - 1] : "🔒"}
+      </span>
+      <span class="door-label">
+        ${unlocked ? "Abrir regalo" : "Próximamente"}
+      </span>
+    `;
+
+    if (unlocked) {
+      button.addEventListener("click", () => openDay(day));
     }
 
-    function createCalendar() {
-      for (let day = 1; day <= 24; day++) {
-        const unlocked = isUnlocked(day);
+    calendar.appendChild(button);
+  }
+}
 
-        const button = document.createElement("button");
-        button.className = "door";
-        button.disabled = !unlocked;
+function openDay(day) {
+  const surprise = surprises[day - 1] || {
+    title: "Una sorpresa para ti",
+    message: "Estoy preparando algo muy especial para este día. Te quiero ❤️",
+    icon: "🎀"
+  };
 
-        button.innerHTML = `
-          <span class="number">${day}</span>
-          <span class="door-icon">
-            ${unlocked ? allDays[day - 1].icon : "🔒"}
-          </span>
-        `;
+  document.getElementById("modalTitle").textContent =
+    surprise.title;
 
-        if (unlocked) {
-          button.addEventListener("click", () => openDay(day));
-        }
+  document.getElementById("modalMessage").textContent =
+    surprise.message;
 
-        calendar.appendChild(button);
-      }
-    }
+  document.getElementById("modalIcon").textContent =
+    surprise.icon;
 
-    function openDay(day) {
-      const surprise = allDays[day - 1];
+  document.getElementById("overlay").classList.add("visible");
+}
 
-      document.getElementById("modalTitle").textContent =
-        surprise.title;
+function closeModal() {
+  document.getElementById("overlay").classList.remove("visible");
+}
 
-      document.getElementById("modalMessage").textContent =
-        surprise.message;
+// Cerrar tocando fuera de la carta
 
-      document.getElementById("overlay").classList.add("visible");
-    }
+document.getElementById("overlay").addEventListener("click", e => {
+  if (e.target.id === "overlay") closeModal();
+});
 
-    function closeModal() {
-      document.getElementById("overlay").classList.remove("visible");
-    }
+// Nieve animada
 
-    createCalendar();
-  </script>
+const snow = document.getElementById("snow");
+
+for (let i = 0; i < 30; i++) {
+  const flake = document.createElement("span");
+  flake.className = "flake";
+  flake.textContent = "❄";
+
+  flake.style.left = Math.random() * 100 + "%";
+  flake.style.animationDuration = (5 + Math.random() * 9) + "s";
+  flake.style.animationDelay = (-Math.random() * 10) + "s";
+  flake.style.fontSize = (8 + Math.random() * 12) + "px";
+
+  snow.appendChild(flake);
+}
+
+createCalendar();
+
+</script>
 
 </body>
 </html>
