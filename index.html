@@ -198,12 +198,16 @@ h1 {
   box-shadow: 0 12px 0 #e9d1c9;
 }
 
-.door:disabled {
-  cursor: not-allowed;
-  opacity: .72;
+.door.locked {
+  cursor: pointer;
+  opacity: .82;
   background: #e9e4dc;
   border-color: #d7d0c6;
   box-shadow: 0 6px 0 #d9d2c8;
+}
+
+.door.locked:hover {
+  transform: none;
 }
 
 .door.opened {
@@ -368,6 +372,36 @@ footer {
   font-size: 17px;
 }
 
+.countdown-panel {
+  display: none;
+  margin: 20px auto 5px;
+  padding: 16px 12px;
+  max-width: 330px;
+  border: 1px solid #e8c5bd;
+  border-radius: 18px;
+  background: #fffdf8;
+}
+
+.countdown-date {
+  margin: 0 0 10px;
+  color: #987b76;
+  font-size: 14px;
+}
+
+.countdown-time {
+  color: var(--red);
+  font-size: clamp(23px, 6vw, 30px);
+  letter-spacing: 1px;
+  font-weight: bold;
+  line-height: 1.5;
+}
+
+.countdown-hint {
+  margin: 10px 0 0;
+  color: #987b76;
+  font-size: 13px;
+}
+
 @keyframes photoAppear {
   from {
     opacity: 0;
@@ -443,6 +477,11 @@ footer {
     <div class="letter-icon" id="modalIcon">💌</div>
     <h2 id="modalTitle"></h2>
     <p id="modalMessage"></p>
+    <div class="countdown-panel" id="countdownPanel">
+      <p class="countdown-date" id="countdownDate"></p>
+      <div class="countdown-time" id="countdownTime">00d 00h 00m 00s</div>
+      <p class="countdown-hint" id="countdownHint">La sorpresa se desbloqueará muy pronto ❤️</p>
+    </div>
     <button class="close" onclick="closeModal()">
       Cerrar con un beso ❤️
     </button>
@@ -451,10 +490,43 @@ footer {
 
 <script>
 
-// MODO PRUEBA: true = todos los días abiertos
-// MODO FINAL: false = solo fechas correspondientes
+// MODO PREPARACIÓN:
+// Ponlo en true SOLO para probar en tu ordenador.
+// Antes de publicar en GitHub Pages, déjalo en false.
+const PREVIEW_MODE = false;
 
-const DEMO_MODE = true;
+// FECHAS DE APERTURA:
+// Cada posición corresponde a una puerta: posición 1 = día 1, etc.
+// Formato: "AAAA-MM-DD".
+// Puedes cambiar la fecha de cualquier puerta si ella trabaja ese día.
+// Ejemplo: para abrir la puerta 4 el 5 de diciembre, deja el día 4
+// con fecha "2026-12-05".
+const UNLOCK_DATES = [
+  "2026-12-01", // Día 1
+  "2026-12-02", // Día 2
+  "2026-12-03", // Día 3
+  "2026-12-04", // Día 4
+  "2026-12-05", // Día 5
+  "2026-12-06", // Día 6
+  "2026-12-07", // Día 7
+  "2026-12-08", // Día 8
+  "2026-12-09", // Día 9
+  "2026-12-10", // Día 10
+  "2026-12-11", // Día 11
+  "2026-12-12", // Día 12
+  "2026-12-13", // Día 13
+  "2026-12-14", // Día 14
+  "2026-12-15", // Día 15
+  "2026-12-16", // Día 16
+  "2026-12-17", // Día 17
+  "2026-12-18", // Día 18
+  "2026-12-19", // Día 19
+  "2026-12-20", // Día 20
+  "2026-12-21", // Día 21
+  "2026-12-22", // Día 22
+  "2026-12-23", // Día 23
+  "2026-12-24"  // Día 24
+];
 
 // Aquí escribiremos nuestras sorpresas
 
@@ -505,26 +577,48 @@ const icons = [
 ];
 
 const calendar = document.getElementById("calendar");
+let countdownInterval = null;
+
+function getUnlockDate(day) {
+  const dateText = UNLOCK_DATES[day - 1];
+  if (!dateText) return null;
+
+  const [year, month, date] = dateText.split("-").map(Number);
+  return new Date(year, month - 1, date, 0, 0, 0);
+}
+
+function formatUnlockDate(day) {
+  const date = getUnlockDate(day);
+  if (!date) return "fecha pendiente";
+
+  return new Intl.DateTimeFormat("es-ES", {
+    day: "numeric",
+    month: "long"
+  }).format(date);
+}
 
 function isUnlocked(day) {
-  if (DEMO_MODE) return true;
+  // En modo preparación puedes abrir todas las puertas para probarlas.
+  if (PREVIEW_MODE) return true;
+
+  const unlockDate = getUnlockDate(day);
+  if (!unlockDate) return false;
 
   const today = new Date();
-  const date = new Date(2026, 11, day);
-  today.setHours(0,0,0,0);
-
-  return today >= date;
+  today.setHours(0, 0, 0, 0);
+  return today >= unlockDate;
 }
 
 function createCalendar() {
+  // Evita duplicar las puertas si el calendario se actualiza al llegar la hora.
+  calendar.innerHTML = "";
+
   for (let day = 1; day <= 24; day++) {
     const unlocked = isUnlocked(day);
     const button = document.createElement("button");
 
-    button.className = "door";
-    button.disabled = !unlocked;
-
-    const surprise = surprises[day - 1];
+    button.className = unlocked ? "door" : "door locked";
+    button.disabled = false;
 
     button.innerHTML = `
       <span class="door-number">${day}</span>
@@ -532,51 +626,117 @@ function createCalendar() {
         ${unlocked ? icons[day - 1] : "🔒"}
       </span>
       <span class="door-label">
-        ${unlocked ? "Abrir regalo" : "Próximamente"}
+        ${unlocked ? "Abrir regalo" : "Se abre el " + formatUnlockDate(day)}
       </span>
     `;
 
-    if (unlocked) {
-      button.addEventListener("click", () => openDay(day));
-    }
+    button.addEventListener("click", () => {
+      if (isUnlocked(day)) {
+        openDay(day);
+      } else {
+        openLockedDay(day);
+      }
+    });
 
     calendar.appendChild(button);
   }
 }
 
+function stopCountdown() {
+  if (countdownInterval) {
+    clearInterval(countdownInterval);
+    countdownInterval = null;
+  }
+}
+
+function openLockedDay(day) {
+  stopCountdown();
+
+  const unlockDate = getUnlockDate(day);
+  if (!unlockDate) return;
+
+  document.getElementById("polaroid").style.display = "none";
+  document.getElementById("photo").src = "";
+  document.getElementById("modalIcon").textContent = "🔒";
+  document.getElementById("modalTitle").textContent = `¡Todavía no, día ${day}!`;
+  document.getElementById("modalMessage").textContent =
+    "Esta sorpresita aún está guardada. ¡Un poquito de paciencia, que ya queda menos! ❤️";
+
+  const panel = document.getElementById("countdownPanel");
+  panel.style.display = "block";
+  document.getElementById("countdownDate").textContent =
+    `Se desbloquea el ${formatUnlockDate(day)} a las 00:00`;
+
+  const timeElement = document.getElementById("countdownTime");
+  const hintElement = document.getElementById("countdownHint");
+
+  function updateCountdown() {
+    const remaining = unlockDate.getTime() - Date.now();
+
+    if (remaining <= 0) {
+      stopCountdown();
+      timeElement.textContent = "¡Ya está disponible! 🎁";
+      hintElement.textContent = "Cierra esta ventanita y vuelve a tocar la puerta ❤️";
+      createCalendar();
+      return;
+    }
+
+    const days = Math.floor(remaining / 86400000);
+    const hours = Math.floor((remaining % 86400000) / 3600000);
+    const minutes = Math.floor((remaining % 3600000) / 60000);
+    const seconds = Math.floor((remaining % 60000) / 1000);
+
+    timeElement.textContent =
+      `${days}d ${String(hours).padStart(2, "0")}h ` +
+      `${String(minutes).padStart(2, "0")}m ${String(seconds).padStart(2, "0")}s`;
+  }
+
+  updateCountdown();
+  if (!isUnlocked(day)) {
+    countdownInterval = setInterval(updateCountdown, 1000);
+  }
+
+  document.getElementById("overlay").classList.add("visible");
+}
+
 function openDay(day) {
+  // Seguridad adicional: no abrir una puerta antes de su fecha.
+  if (!isUnlocked(day)) {
+    openLockedDay(day);
+    return;
+  }
+
+  stopCountdown();
+  document.getElementById("countdownPanel").style.display = "none";
+
   const surprise = surprises[day - 1] || {
     title: "Una sorpresa para ti",
     message: "Estoy preparando algo muy especial para este día. Te quiero ❤️",
     icon: "🎀"
   };
 
-  document.getElementById("modalTitle").textContent =
-    surprise.title;
+  document.getElementById("modalTitle").textContent = surprise.title;
+  document.getElementById("modalMessage").textContent = surprise.message;
+  document.getElementById("modalIcon").textContent = surprise.icon;
 
-  document.getElementById("modalMessage").textContent =
-    surprise.message;
+  const polaroid = document.getElementById("polaroid");
+  const photo = document.getElementById("photo");
+  const caption = document.getElementById("photoCaption");
 
-  document.getElementById("modalIcon").textContent =
-    surprise.icon;
- 
-const polaroid = document.getElementById("polaroid");
-const photo = document.getElementById("photo");
-const caption = document.getElementById("photoCaption");
-
-if (surprise.image) {
-  photo.src = surprise.image;
-  caption.textContent = surprise.caption || "Un recuerdo contigo ❤️";
-  polaroid.style.display = "block";
-} else {
-  polaroid.style.display = "none";
-  photo.src = "";
-}
+  if (surprise.image) {
+    photo.src = surprise.image;
+    caption.textContent = surprise.caption || "Un recuerdo contigo ❤️";
+    polaroid.style.display = "block";
+  } else {
+    polaroid.style.display = "none";
+    photo.src = "";
+  }
 
   document.getElementById("overlay").classList.add("visible");
 }
 
 function closeModal() {
+  stopCountdown();
   document.getElementById("overlay").classList.remove("visible");
 }
 
