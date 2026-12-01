@@ -339,6 +339,46 @@ footer {
     font-size: 25px;
   }
 }
+
+.polaroid {
+  display: none;
+  background: white;
+  padding: 12px 12px 22px;
+  margin: 20px auto;
+  width: 100%;
+  max-width: 290px;
+  box-shadow: 0 7px 20px #0002;
+  transform: rotate(-2deg);
+  animation: photoAppear .5s ease;
+}
+
+.polaroid img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.polaroid-caption {
+  text-align: center;
+  font-family: Georgia, serif;
+  font-style: italic;
+  color: #79575a;
+  padding-top: 15px;
+  font-size: 17px;
+}
+
+@keyframes photoAppear {
+  from {
+    opacity: 0;
+    transform: translateY(15px) rotate(3deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(-2deg);
+  }
+}
+
 </style>
 </head>
 
@@ -392,6 +432,14 @@ footer {
 
 <div class="overlay" id="overlay">
   <div class="letter">
+    
+<div class="polaroid" id="polaroid">
+  <img id="photo" src="" alt="Un recuerdo nuestro">
+  <div class="polaroid-caption" id="photoCaption">
+    Un recuerdo contigo ❤️
+  </div>
+</div>
+
     <div class="letter-icon" id="modalIcon">💌</div>
     <h2 id="modalTitle"></h2>
     <p id="modalMessage"></p>
