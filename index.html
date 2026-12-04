@@ -426,7 +426,62 @@ footer {
     transform: translateY(0) rotate(-2deg);
   }
 }
+/* Mejorar las tarjetas en móviles */
+@media (max-width: 480px) {
 
+  .overlay {
+    padding: 8px;
+    align-items: center;
+  }
+
+  .letter {
+    width: 100%;
+    max-width: 500px;
+    max-height: 94dvh;
+    overflow-y: auto;
+    padding: 18px 20px;
+    border-radius: 22px;
+  }
+
+  .letter-icon {
+    font-size: 36px;
+  }
+
+  .letter h2 {
+    font-size: 23px;
+    margin: 8px 0;
+  }
+
+  .letter p {
+    line-height: 1.6;
+    margin: 8px 0;
+    font-size: 14px;
+  }
+
+  .close {
+    margin-top: 8px;
+    padding: 11px 22px;
+  }
+
+  /* Foto especial del día 10 */
+  .polaroid.childhood-photo {
+    width: 100%;
+    max-width: 260px;
+    margin: 5px auto 10px;
+    padding: 9px 9px 16px;
+  }
+
+  .polaroid.childhood-photo img {
+    height: 260px;
+    object-fit: cover;
+    object-position: center 35%;
+  }
+
+  .polaroid-caption {
+    padding-top: 9px;
+    font-size: 15px;
+  }
+}
 </style>
 </head>
 
