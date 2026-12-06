@@ -372,12 +372,9 @@ footer {
 }
 
 .polaroid.childhood-photo img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: auto;
-  object-fit: contain;
-  object-position: center;
-  display: block;
+  height: 340px;
+  object-fit: cover;
+  object-position: center 25%;
 }
 .polaroid-caption {
   text-align: center;
@@ -473,11 +470,14 @@ footer {
     padding: 9px 9px 16px;
   }
 
-  .polaroid.childhood-photo img {
-    height: 260px;
-    object-fit: cover;
-    object-position: center 35%;
-  }
+.polaroid.childhood-photo img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+}
 
   .polaroid-caption {
     padding-top: 9px;
