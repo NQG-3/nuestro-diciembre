@@ -562,7 +562,7 @@ footer {
 // MODO PREPARACIÓN:
 // Ponlo en true SOLO para probar en tu ordenador.
 // Antes de publicar en GitHub Pages, déjalo en false.
-const PREVIEW_MODE = false;
+const PREVIEW_MODE = true;
 
 // FECHAS DE APERTURA:
 // Cada posición corresponde a una puerta: posición 1 = día 1, etc.
@@ -641,11 +641,14 @@ const surprises = [
   },
 
   // DÍA 7
-  {
-    title: "Una de nuestras tonterías 😂",
-    message: "Una de las cosas que más me gustan de nosotros es que podemos estar haciendo cualquier tontería y terminar riéndonos como dos niños pequeños.\n\nA veces pienso en nuestras anécdotas y me entra la risa yo solo jajaja.\n\nNo sé cuál será nuestra próxima locura, pero espero vivir muchísimas más contigo. ❤️",
-    icon: "😂"
+    {
+    title: "Cuando éramos pequeñitos 🧸",
+    message: "Quién nos iba a decir que aquellos dos niños que se conocieron hace tantos años acabarían compartiendo tantas cosas.\n\nMe hace mucha ilusión pensar en todo lo que hemos vivido y en todo lo que todavía nos queda por vivir.\n\nQué suerte haber coincidido contigo y qué suerte poder seguir eligiéndote cada día. ❤️",
+    icon: "🧸",
+    image: "imagenes/foto5.jpg",
+    caption: "Desde pequeñitos hasta hoy ❤️"
   },
+
 
   // DÍA 8
   {
@@ -663,11 +666,9 @@ const surprises = [
 
   // DÍA 10
   {
-    title: "Cuando éramos pequeñitos 🧸",
-    message: "Quién nos iba a decir que aquellos dos niños que se conocieron hace tantos años acabarían compartiendo tantas cosas.\n\nMe hace mucha ilusión pensar en todo lo que hemos vivido y en todo lo que todavía nos queda por vivir.\n\nQué suerte haber coincidido contigo y qué suerte poder seguir eligiéndote cada día. ❤️",
-    icon: "🧸",
-    image: "imagenes/foto5.jpg",
-    caption: "Desde pequeñitos hasta hoy ❤️"
+    title: "Una de nuestras tonterías 😂",
+    message: "Una de las cosas que más me gustan de nosotros es que podemos estar haciendo cualquier tontería y terminar riéndonos como dos niños pequeños.\n\nA veces pienso en nuestras anécdotas y me entra la risa yo solo jajaja.\n\nNo sé cuál será nuestra próxima locura, pero espero vivir muchísimas más contigo. ❤️",
+    icon: "😂"
   }
 
 ];
@@ -825,7 +826,7 @@ function openDay(day) {
   const polaroid = document.getElementById("polaroid");
   const photo = document.getElementById("photo");
   const caption = document.getElementById("photoCaption");
-  polaroid.classList.toggle("childhood-photo", day === 10);
+  polaroid.classList.toggle("childhood-photo", day === 7);
 
   if (surprise.image) {
     photo.src = surprise.image;
