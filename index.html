@@ -483,6 +483,46 @@ footer {
     padding-top: 9px;
     font-size: 15px;
   }
+
+  /* Álbum de recuerdos - día 11 */
+.photo-collage {
+  display: none;
+  width: 100%;
+  max-width: 330px;
+  margin: 15px auto;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.photo-collage img {
+  width: 100%;
+  height: 125px;
+  object-fit: cover;
+  border: 6px solid white;
+  box-shadow: 0 4px 12px #0002;
+  border-radius: 3px;
+}
+
+.photo-collage img:first-child {
+  grid-column: span 2;
+  height: 170px;
+}
+
+@media (max-width: 480px) {
+  .photo-collage {
+    max-width: 100%;
+    gap: 7px;
+    margin: 10px auto;
+  }
+
+  .photo-collage img {
+    height: 105px;
+  }
+
+  .photo-collage img:first-child {
+    height: 145px;
+  }
+}
 }
 </style>
 </head>
@@ -545,6 +585,12 @@ footer {
   </div>
 </div>
 
+    <div class="photo-collage" id="photoCollage">
+  <img id="collagePhoto1" src="" alt="Nuestro recuerdo 1">
+  <img id="collagePhoto2" src="" alt="Nuestro recuerdo 2">
+  <img id="collagePhoto3" src="" alt="Nuestro recuerdo 3">
+  </div>
+    
     <div class="letter-icon" id="modalIcon">💌</div>
     <h2 id="modalTitle"></h2>
     <p id="modalMessage"></p>
@@ -660,18 +706,24 @@ const surprises = [
   },
 
   // DÍA 9
+
+  {
+  title: "Nuestro pequeño álbum 📸",
+  message: "A veces me pongo a mirar nuestras fotos y me doy cuenta de la cantidad de momentos bonitos que hemos ido acumulando.\n\nCada foto guarda una historia, una risa, un viaje o algún momento que seguramente en su día parecía uno más, pero que ahora me encanta recordar.\n\nY lo mejor es pensar que todavía nos quedan muchísimas fotos por hacer, sitios por conocer y recuerdos por crear.\n\nNo sé cuál será nuestra próxima foto favorita, pero sí sé con quién quiero seguir llenando mi galería. Contigo, siempre. ❤️",
+  icon: "📸",
+  images: [
+    "imagenes/foto11-1.jpg",
+    "imagenes/foto11-2.jpg",
+    "imagenes/foto11-3.jpg"
+  ]
+},
+
+  // DÍA 10
   {
     title: "¡Tienes una cita pendiente! 🎟️",
     message: "Este vale te da derecho a una cita organizada por mí. 😏❤️\n\nTú solo tienes que elegir el día y dejarte llevar.\n\nYo me encargo del plan, de los detalles y de intentar que sea uno de esos días que recordemos con una sonrisa.\n\nVale por una cita contigo. ¡Sin fecha de caducidad! ❤️",
     icon: "🎟️"
   },
-
-  // DÍA 10
-  {
-    title: "Una de nuestras tonterías 😂",
-    message: "Una de las cosas que más me gustan de nosotros es que podemos estar haciendo cualquier tontería y terminar riéndonos como dos niños pequeños.\n\nA veces pienso en nuestras anécdotas y me entra la risa yo solo jajaja.\n\nNo sé cuál será nuestra próxima locura, pero espero vivir muchísimas más contigo. ❤️",
-    icon: "😂"
-  }
 
 ];
 
@@ -830,6 +882,31 @@ function openDay(day) {
   const caption = document.getElementById("photoCaption");
   polaroid.classList.toggle("childhood-photo", day === 7);
 
+const collage = document.getElementById("photoCollage");
+
+if (surprise.images) {
+  polaroid.style.display = "none";
+  photo.src = "";
+
+  const collagePhotos = [
+    document.getElementById("collagePhoto1"),
+    document.getElementById("collagePhoto2"),
+    document.getElementById("collagePhoto3")
+  ];
+
+  collagePhotos.forEach((img, index) => {
+    img.src = surprise.images[index] || "";
+  });
+
+  collage.style.display = "grid";
+
+} else {
+  collage.style.display = "none";
+
+  document.getElementById("collagePhoto1").src = "";
+  document.getElementById("collagePhoto2").src = "";
+  document.getElementById("collagePhoto3").src = "";
+
   if (surprise.image) {
     photo.src = surprise.image;
     caption.textContent = surprise.caption || "Un recuerdo contigo ❤️";
@@ -838,6 +915,7 @@ function openDay(day) {
     polaroid.style.display = "none";
     photo.src = "";
   }
+}
 
   document.getElementById("overlay").classList.add("visible");
 }
