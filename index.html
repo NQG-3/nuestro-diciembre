@@ -523,6 +523,69 @@ footer {
     height: 145px;
   }
 }
+  .museum-gallery {
+  display: none;
+  width: 100%;
+  max-width: 340px;
+  margin: 20px auto;
+  text-align: center;
+}
+
+.museum-frame {
+  background: #fff;
+  padding: 12px 12px 16px;
+  box-shadow: 0 5px 18px #0002;
+  border: 1px solid #e8dfd1;
+}
+
+.museum-frame img {
+  display: block;
+  width: 100%;
+  height: 340px;
+  object-fit: contain;
+  background: #f5f0e8;
+}
+
+.museum-caption {
+  margin: 13px 0;
+  color: #80634d;
+  font-style: italic;
+  font-size: 15px;
+}
+
+.museum-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+}
+
+.museum-controls button {
+  border: none;
+  background: #eadbca;
+  color: #684c38;
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  cursor: pointer;
+  font-size: 17px;
+}
+
+.museum-footer {
+  font-size: 12px;
+  color: #9b8876;
+  margin-top: 15px;
+}
+
+@media (max-width: 480px) {
+  .museum-gallery {
+    max-width: 100%;
+  }
+
+  .museum-frame img {
+    height: 300px;
+  }
+}
 }
 </style>
 </head>
@@ -577,28 +640,47 @@ footer {
 
 <div class="overlay" id="overlay">
   <div class="letter">
-    
-<div class="polaroid" id="polaroid">
-  <img id="photo" src="" alt="Un recuerdo nuestro">
-  <div class="polaroid-caption" id="photoCaption">
-    Un recuerdo contigo ❤️
-  </div>
-</div>
+
+    <div class="polaroid" id="polaroid">
+      <img id="photo" src="" alt="Un recuerdo nuestro">
+      <div class="polaroid-caption" id="photoCaption">
+        Un recuerdo contigo ❤️
+      </div>
+    </div>
 
     <div class="photo-collage" id="photoCollage">
-  <img id="collagePhoto1" src="" alt="Nuestro recuerdo 1">
-  <img id="collagePhoto2" src="" alt="Nuestro recuerdo 2">
-  <img id="collagePhoto3" src="" alt="Nuestro recuerdo 3">
-  </div>
-    
+      <img id="collagePhoto1" src="" alt="Nuestro recuerdo 1">
+      <img id="collagePhoto2" src="" alt="Nuestro recuerdo 2">
+      <img id="collagePhoto3" src="" alt="Nuestro recuerdo 3">
+    </div>
+
+    <!-- GALERÍA DEL MUSEO: DÍA 16 -->
+    <div class="museum-gallery" id="museumGallery">
+      <div class="museum-frame">
+        <img id="museumPhoto" src="" alt="Mi niña">
+      </div>
+
+      <div class="museum-caption" id="museumCaption"></div>
+
+      <div class="museum-controls">
+        <button onclick="changeMuseumPhoto(-1)">❮</button>
+        <span id="museumCounter">1 / 5</span>
+        <button onclick="changeMuseumPhoto(1)">❯</button>
+      </div>
+
+      <p class="museum-footer">Una colección de cinco obras únicas 🤎</p>
+    </div>
+
     <div class="letter-icon" id="modalIcon">💌</div>
     <h2 id="modalTitle"></h2>
     <p id="modalMessage"></p>
+
     <div class="countdown-panel" id="countdownPanel">
       <p class="countdown-date" id="countdownDate"></p>
       <div class="countdown-time" id="countdownTime">00d 00h 00m 00s</div>
       <p class="countdown-hint" id="countdownHint">La sorpresa se desbloqueará muy pronto ❤️</p>
     </div>
+
     <button class="close" onclick="closeModal()">
       Cerrar con un beso 🤎
     </button>
@@ -754,13 +836,25 @@ images: [
   message: "Mi princesa, hoy quiero regalarte un ratito para ti, para que te mimes, te pongas guapísima y disfrutes de algo que te hace ilusión.\n\nElige las uñas que más te gusten, que esta vez invita tu niño. 🤎\n\nPorque me encanta verte feliz y, si puedo sacarte una sonrisa con un detallito, ya habrá merecido la pena.\n\nTe mereces todos los caprichitos del mundo. 🤎",
   icon: "💅"
 },
-
+  // DÍA 16
+{
+  title: "El museo de mi niña 🏛️",
+  message: "🏛️ BIENVENIDA AL MUSEO DE MI NIÑA\n\nAquí no encontrarás grandes obras de arte, esculturas ni pinturas famosas.\n\nSolo encontrarás a una persona que, sin darse cuenta, se ha convertido en mi obra favorita.\n\nHe preparado una pequeña exposición con cinco fotografías tuyas que me encantan.\n\nDisfruta del recorrido, princesa. Y recuerda que, para mí, no existe obra de arte más bonita que tú. 🤎",
+  icon: "🖼️",
+  gallery: [
+    { image: "imagenes/foto16-1.jpg", caption: "Obra número 1 · Mi niña bonita 🤎" },
+    { image: "imagenes/foto16-2.jpg", caption: "Obra número 2 · Qué guapa eres 😍" },
+    { image: "imagenes/foto16-3.jpg", caption: "Obra número 3 · Mi sonrisa favorita 🤎" },
+    { image: "imagenes/foto16-4.jpg", caption: "Obra número 4 · Arte en estado puro 🖼️" },
+    { image: "imagenes/foto16-5.jpg", caption: "Obra número 5 · Mi favorita siempre 🤎" }
+  ]
+},
 ];
 
 const icons = [
   "💌","📸","🎁","💘","🎮","🎵",
   "🧸","💖","🤎","🎟️","🌍","🔮",
-  "🤖","📷","💌","🎁","🎮","🎶",
+  "🤖","🏢","💅","🖼️","🎮","🎶",
   "❤️","✨","🎄","💗","💌","🎁"
 ];
 
@@ -946,8 +1040,39 @@ if (surprise.images) {
     photo.src = "";
   }
 }
+const museum = document.getElementById("museumGallery");
 
+if (surprise.gallery) {
+  museumImages = surprise.gallery;
+  museumIndex = 0;
+  museum.style.display = "block";
+  showMuseumPhoto();
+} else {
+  museum.style.display = "none";
+  document.getElementById("museumPhoto").src = "";
+}
   document.getElementById("overlay").classList.add("visible");
+}
+  let museumImages = [];
+let museumIndex = 0;
+
+function showMuseumPhoto() {
+  const photo = document.getElementById("museumPhoto");
+  const caption = document.getElementById("museumCaption");
+  const counter = document.getElementById("museumCounter");
+
+  const current = museumImages[museumIndex];
+
+  photo.src = current.image;
+  caption.textContent = current.caption;
+  counter.textContent = `${museumIndex + 1} / ${museumImages.length}`;
+}
+
+function changeMuseumPhoto(direction) {
+  museumIndex =
+    (museumIndex + direction + museumImages.length) % museumImages.length;
+
+  showMuseumPhoto();
 }
 
 function closeModal() {
