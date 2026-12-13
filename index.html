@@ -1,6 +1,8 @@
 
 <!DOCTYPE html>
 <html lang="es">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -586,6 +588,39 @@ footer {
     height: 300px;
   }
 }
+  .memory-map {
+  display: none;
+  width: 100%;
+  max-width: 500px;
+  margin: 20px auto;
+}
+
+#map {
+  width: 100%;
+  height: 350px;
+  border: 7px solid #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px #0002;
+  z-index: 1;
+}
+
+.map-hint {
+  text-align: center;
+  font-size: 12px;
+  color: #80634d;
+  margin-top: 12px;
+}
+
+.memory-marker {
+  font-size: 27px;
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  #map {
+    height: 300px;
+  }
+}
 }
 </style>
 </head>
@@ -669,8 +704,14 @@ footer {
       </div>
 
       <p class="museum-footer">Una colección de cinco obras únicas 🤎</p>
+      
     </div>
 
+    <div id="memoryMap" class="memory-map">
+    <div id="map"></div>
+    <div class="map-hint">Pulsa en los corazones para descubrir nuestros recuerdos 🤎</div>
+    </div>
+    
     <div class="letter-icon" id="modalIcon">💌</div>
     <h2 id="modalTitle"></h2>
     <p id="modalMessage"></p>
@@ -833,7 +874,7 @@ images: [
 // DÍA 15
 {
   title: "¡Hoy te invito yo! 💅",
-  message: "Mi princesa, hoy quiero regalarte un ratito para ti, para que te mimes, te pongas guapísima y disfrutes de algo que te hace ilusión.\n\nElige las uñas que más te gusten, que esta vez invita tu niño. 🤎\n\nPorque me encanta verte feliz y, si puedo sacarte una sonrisa con un detallito, ya habrá merecido la pena.\n\nTe mereces todos los caprichitos del mundo. 🤎",
+  message: "Mi princesa, hoy quiero regalarte un ratito para ti, para que te mimes, te pongas guapísima y disfrutes de algo que te hace ilusión.\n\nElige las uñas que más te gusten, que esta vez invita el Nicolá. 🤎\n\nPorque me encanta verte feliz y, si puedo sacarte una sonrisa con un detallito, ya habrá merecido la pena.\n\nTe mereces todos los caprichitos del mundo. 🤎",
   icon: "💅"
 },
   // DÍA 16
@@ -848,6 +889,13 @@ images: [
     { image: "imagenes/foto16-4.jpg", caption: "Obra número 4 · Arte en estado puro 🖼️" },
     { image: "imagenes/foto16-5.jpg", caption: "Obra número 5 · Mi favorita siempre 🤎" }
   ]
+},
+  // DÍA 17
+  {
+  title: "Las coordenadas de mi felicidad 📍",
+  message: "Hay lugares que, por mucho que pase el tiempo, siempre tendrán algo especial para nosotros.\n\nHoy quiero enseñarte tres rinconcitos del mundo que guardan recuerdos que nunca quiero olvidar.\n\nPulsa en cada corazón y descubre por qué son tan importantes para mí. 🤎",
+  icon: "📍",
+  map: true
 },
 ];
 
@@ -1051,7 +1099,18 @@ if (surprise.gallery) {
   museum.style.display = "none";
   document.getElementById("museumPhoto").src = "";
 }
-  document.getElementById("overlay").classList.add("visible");
+
+// MAPA DEL DÍA 17
+const memoryMap = document.getElementById("memoryMap");
+
+if (surprise.map) {
+  memoryMap.style.display = "block";
+  createMemoryMap();
+} else {
+  memoryMap.style.display = "none";
+}
+
+document.getElementById("overlay").classList.add("visible");
 }
   let museumImages = [];
 let museumIndex = 0;
@@ -1102,7 +1161,54 @@ for (let i = 0; i < 30; i++) {
 
   snow.appendChild(flake);
 }
+// dia 17
+let memoryMapInstance = null;
 
+function createMemoryMap() {
+  const mapElement = document.getElementById("map");
+
+  if (memoryMapInstance) {
+    memoryMapInstance.remove();
+    memoryMapInstance = null;
+  }
+
+  memoryMapInstance = L.map(mapElement).setView([36.8, -5.3], 8);
+
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    attribution: '&copy; OpenStreetMap'
+  }).addTo(memoryMapInstance);
+
+  const places = [
+    {
+      name: "💋 Nuestro primer beso",
+      coords: [37.8798, -4.7803],
+      text: "Calle Rey Heredia, 6. Córdoba.\n\nUn lugar que siempre tendrá un huequito especial en nuestra historia. Aquí guardamos nuestro primer beso. 🤎"
+    },
+    {
+      name: "🌊 Nuestra primera cita",
+      coords: [36.5859, -6.2431],
+      text: "Playa de La Puntilla.\n\nAquí tuvimos nuestra primera cita. Uno de esos recuerdos que siempre me encantará recordar contigo. 🤎"
+    },
+    {
+      name: "🏕️ Cuando me pediste salir",
+      coords: [36.18832, -6.01407],
+      text: "Kampaoh Los Caños de Meca.\n\nUn lugar que nunca olvidaré, porque aquí me pediste salir y empezó oficialmente nuestra historia. 🤎"
+    }
+  ];
+
+  places.forEach(place => {
+    const marker = L.marker(place.coords).addTo(memoryMapInstance);
+
+    marker.bindPopup(
+      `<strong>${place.name}</strong><br><br>${place.text.replace(/\n/g, "<br>")}`
+    );
+  });
+
+  setTimeout(() => {
+    memoryMapInstance.invalidateSize();
+  }, 200);
+}
+  
 createCalendar();
 
 </script>
