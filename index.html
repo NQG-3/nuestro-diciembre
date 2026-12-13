@@ -621,6 +621,15 @@ footer {
     height: 300px;
   }
 }
+  .heart-marker {
+  background: transparent;
+  border: none;
+  font-size: 29px;
+  text-align: center;
+  line-height: 35px;
+  filter: drop-shadow(0 2px 3px #0004);
+  cursor: pointer;
+}
 }
 </style>
 </head>
@@ -1196,13 +1205,24 @@ function createMemoryMap() {
     }
   ];
 
-  places.forEach(place => {
-    const marker = L.marker(place.coords).addTo(memoryMapInstance);
+places.forEach(place => {
 
-    marker.bindPopup(
-      `<strong>${place.name}</strong><br><br>${place.text.replace(/\n/g, "<br>")}`
-    );
+  const heartIcon = L.divIcon({
+    className: "heart-marker",
+    html: "💗",
+    iconSize: [35, 35],
+    iconAnchor: [17, 17],
+    popupAnchor: [0, -15]
   });
+
+  const marker = L.marker(place.coords, {
+    icon: heartIcon
+  }).addTo(memoryMapInstance);
+
+  marker.bindPopup(
+    `<strong>${place.name}</strong><br><br>${place.text.replace(/\n/g, "<br>")}`
+  );
+});
 
   setTimeout(() => {
     memoryMapInstance.invalidateSize();
