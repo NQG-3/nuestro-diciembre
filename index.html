@@ -630,6 +630,128 @@ footer {
   filter: drop-shadow(0 2px 3px #0004);
   cursor: pointer;
 }
+
+  /* JUEGO DEL CÓDIGO SECRETO */
+
+.code-game {
+  display: none;
+  width: 100%;
+  max-width: 390px;
+  margin: 20px auto;
+  padding: 20px;
+  background: #fffaf4;
+  border: 2px solid #ead8c5;
+  border-radius: 20px;
+  text-align: center;
+  box-sizing: border-box;
+  color: #684c38;
+}
+
+.game-lock {
+  font-size: 45px;
+  margin-bottom: 10px;
+}
+
+.code-game h2 {
+  font-size: 23px;
+  margin: 10px 0;
+  color: #806047;
+}
+
+.code-game h3 {
+  font-size: 18px;
+  color: #806047;
+}
+
+.game-intro {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.code-progress {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin: 22px 0;
+}
+
+.code-digit {
+  width: 55px;
+  height: 60px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f1e4d6;
+  border: 2px solid #d9c1a8;
+  border-radius: 12px;
+  font-size: 27px;
+  font-weight: bold;
+  color: #806047;
+}
+
+.question-number {
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: #b28a68;
+  margin-bottom: 12px;
+}
+
+#questionText,
+#finalCodeArea p {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.code-game input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px;
+  margin: 18px 0 12px;
+  border: 2px solid #ead8c5;
+  border-radius: 10px;
+  background: white;
+  text-align: center;
+  font-size: 20px;
+  color: #684c38;
+}
+
+.code-game button {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 12px;
+  background: #b58b69;
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.code-game button:active {
+  transform: scale(0.98);
+}
+
+#gameFeedback,
+#finalFeedback {
+  font-size: 14px;
+  font-weight: bold;
+  min-height: 20px;
+  margin-top: 12px;
+}
+
+.gift-final {
+  font-weight: bold;
+  font-size: 17px;
+  margin-top: 20px;
+}
+
+@media (max-width: 480px) {
+  .code-game {
+    padding: 15px;
+  }
+}
 }
 </style>
 </head>
@@ -720,6 +842,93 @@ footer {
     <div id="map"></div>
     <div class="map-hint">Pulsa en los corazones para descubrir nuestros recuerdos 🤎</div>
     </div>
+
+<!-- JUEGO DEL CÓDIGO SECRETO - DÍA 19 -->
+<div id="codeGame" class="code-game">
+
+  <div class="game-lock">🔐</div>
+
+  <h2>Las pruebas de nuestro amor</h2>
+
+  <p class="game-intro">
+    Resuelve las tres preguntas y consigue las cifras
+    que necesitas para abrir tu sorpresa.
+  </p>
+
+  <div class="code-progress">
+    <div class="code-digit" id="digit1">?</div>
+    <div class="code-digit" id="digit2">?</div>
+    <div class="code-digit" id="digit3">?</div>
+  </div>
+
+  <div id="questionArea">
+
+    <div class="question-number" id="questionNumber">
+      PRUEBA 1 DE 3
+    </div>
+
+    <h3 id="questionTitle">💋 Nuestra primera cita</h3>
+
+    <p id="questionText">
+      ¿Qué día de agosto tuvimos nuestra primera cita?
+    </p>
+
+    <input
+      type="number"
+      id="gameAnswer"
+      placeholder="Escribe tu respuesta"
+      min="0"
+      max="31"
+    >
+
+    <button id="answerButton" onclick="checkCodeAnswer()">
+      Comprobar respuesta
+    </button>
+
+    <p id="gameFeedback"></p>
+
+  </div>
+
+  <div id="finalCodeArea" style="display:none;">
+
+    <div class="game-lock">🎉</div>
+
+    <h3>¡Has conseguido las tres cifras!</h3>
+
+    <p>Ahora introduce el código secreto para abrir tu regalo.</p>
+
+    <input
+      type="number"
+      id="finalCodeInput"
+      placeholder="Código de 3 cifras"
+      inputmode="numeric"
+    >
+
+    <button onclick="unlockSecretGift()">
+      🔓 Desbloquear sorpresa
+    </button>
+
+    <p id="finalFeedback"></p>
+
+  </div>
+
+  <div id="secretGift" style="display:none;">
+    <div class="game-lock">💗</div>
+    <h2>¡SORPRESA DESBLOQUEADA!</h2>
+    <p>
+      ¡Lo has conseguido, mi niña! 🥰
+    </p>
+    <p>
+      El número 520 significa «te quiero» en chino.
+      Y eso es precisamente lo que quiero recordarte:
+      que te quiero muchísimo y que espero seguir
+      construyendo nuestra historia contigo.
+    </p>
+    <p class="gift-final">Te quiero, princesa. 🤎</p>
+  </div>
+
+</div>
+
     
     <div class="letter-icon" id="modalIcon">💌</div>
     <h2 id="modalTitle"></h2>
@@ -911,6 +1120,13 @@ images: [
   title: "¡CHOCOLATEEEE! 🍫🥰",
   message: "Porque hoy toca endulzarte un poquito el día, mi niña. Espero que disfrutes mucho de esta pequeña sorpresa y que te guste muchísimo. 🤎",
   icon: "🍫"
+},
+  // DÍA 19
+  {
+  title: "El código secreto 🔐",
+  message: "¡ALERTA! 🚨 Tu sorpresa está protegida por un código secreto de tres cifras.\n\nPara conseguirlo tendrás que superar tres pruebas relacionadas con nuestra historia. Cada respuesta correcta te dará un número.\n\nCuando tengas las tres cifras, podrás introducir la contraseña y descubrir qué sorpresa te espera.\n\n¡Demuestra cuánto recuerdas de nosotros, princesa! 🤎",
+  icon: "🔐",
+  codeGame: true
 },
 ];
 
@@ -1125,6 +1341,16 @@ if (surprise.map) {
   memoryMap.style.display = "none";
 }
 
+// JUEGO DEL DÍA 19
+const codeGame = document.getElementById("codeGame");
+
+if (surprise.codeGame) {
+  codeGame.style.display = "block";
+  resetCodeGame();
+} else {
+  codeGame.style.display = "none";
+}
+
 document.getElementById("overlay").classList.add("visible");
 }
   let museumImages = [];
@@ -1233,6 +1459,127 @@ places.forEach(place => {
   setTimeout(() => {
     memoryMapInstance.invalidateSize();
   }, 200);
+}
+
+// =================================
+// JUEGO DEL CÓDIGO SECRETO - DÍA 19
+// =================================
+
+const secretQuestions = [
+  {
+    title: "💋 Nuestra primera cita",
+    question: "¿Qué día de agosto tuvimos nuestra primera cita?",
+    answer: "5",
+    digit: "5"
+  },
+  {
+    title: "✈️ Nuestros viajes",
+    question: "¿Cuántos viajes gordos llevamos juntos?",
+    answer: "2",
+    digit: "2"
+  },
+  {
+    title: "🤎 Nuestra historia",
+    question: "¿Cuántas veces me he arrepentido de empezar nuestra historia?",
+    answer: "0",
+    digit: "0"
+  }
+];
+
+let currentQuestion = 0;
+let discoveredDigits = [];
+
+function resetCodeGame() {
+  currentQuestion = 0;
+  discoveredDigits = [];
+
+  document.getElementById("digit1").textContent = "?";
+  document.getElementById("digit2").textContent = "?";
+  document.getElementById("digit3").textContent = "?";
+
+  document.getElementById("questionArea").style.display = "block";
+  document.getElementById("finalCodeArea").style.display = "none";
+  document.getElementById("secretGift").style.display = "none";
+
+  document.getElementById("gameAnswer").value = "";
+  document.getElementById("gameFeedback").textContent = "";
+  document.getElementById("finalCodeInput").value = "";
+  document.getElementById("finalFeedback").textContent = "";
+
+  showSecretQuestion();
+}
+
+function showSecretQuestion() {
+  const question = secretQuestions[currentQuestion];
+
+  document.getElementById("questionNumber").textContent =
+    `PRUEBA ${currentQuestion + 1} DE 3`;
+
+  document.getElementById("questionTitle").textContent =
+    question.title;
+
+  document.getElementById("questionText").textContent =
+    question.question;
+
+  document.getElementById("gameAnswer").value = "";
+  document.getElementById("gameFeedback").textContent = "";
+}
+
+function checkCodeAnswer() {
+  const input = document.getElementById("gameAnswer");
+  const feedback = document.getElementById("gameFeedback");
+
+  const answer = input.value.trim();
+
+  if (answer === "") {
+    feedback.textContent = "¡Escribe una respuesta primero! 😊";
+    return;
+  }
+
+  const question = secretQuestions[currentQuestion];
+
+  if (answer === question.answer) {
+
+    discoveredDigits.push(question.digit);
+
+    document.getElementById(
+      `digit${currentQuestion + 1}`
+    ).textContent = question.digit;
+
+    feedback.textContent =
+      `¡Correcto! Has conseguido el número ${question.digit} 🎉`;
+
+    currentQuestion++;
+
+    if (currentQuestion === 3) {
+      setTimeout(() => {
+        document.getElementById("questionArea").style.display = "none";
+        document.getElementById("finalCodeArea").style.display = "block";
+      }, 1200);
+
+    } else {
+      setTimeout(showSecretQuestion, 1200);
+    }
+
+  } else {
+    feedback.textContent =
+      "¡Uy! Esa no es la respuesta. ¡Prueba otra vez! 🥰";
+  }
+}
+
+function unlockSecretGift() {
+  const code = document.getElementById("finalCodeInput").value.trim();
+  const feedback = document.getElementById("finalFeedback");
+
+  if (code === "520" && discoveredDigits.join("") === "520") {
+
+    document.getElementById("finalCodeArea").style.display = "none";
+    document.getElementById("secretGift").style.display = "block";
+
+  } else {
+    feedback.textContent =
+      "Código incorrecto. ¡Repasa las tres cifras, princesa! 🔐";
+  }
 }
   
 createCalendar();
