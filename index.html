@@ -752,6 +752,122 @@ footer {
     padding: 15px;
   }
 }
+
+  /* GALA DE PREMIOS - DÍA 20 */
+
+.awards-game {
+  display: none;
+  width: 100%;
+  max-width: 420px;
+  margin: 20px auto;
+  padding: 18px;
+  box-sizing: border-box;
+  background: #fffaf2;
+  border: 2px solid #e8d5b9;
+  border-radius: 20px;
+  text-align: center;
+  color: #76563c;
+}
+
+.awards-header {
+  font-size: 48px;
+}
+
+.awards-game h2 {
+  color: #967044;
+  font-size: 22px;
+  margin: 8px 0;
+}
+
+.awards-subtitle {
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+.awards-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.award-card {
+  min-height: 125px;
+  padding: 13px 8px;
+  border: 2px solid #e7d4b8;
+  border-radius: 14px;
+  background: #f8eddd;
+  color: #76563c;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.award-card:active {
+  transform: scale(0.96);
+}
+
+.award-card .award-icon {
+  display: block;
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+.award-card .award-name {
+  display: block;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.award-card .award-description {
+  display: none;
+  font-size: 12px;
+  line-height: 1.5;
+  margin-top: 9px;
+}
+
+.award-card.revealed {
+  background: #f1dfc7;
+  border-color: #bd9a70;
+}
+
+.award-card.revealed .award-description {
+  display: block;
+}
+
+.awards-final {
+  margin-top: 22px;
+  padding: 18px 12px;
+  background: #f4e5cf;
+  border-radius: 15px;
+  line-height: 1.6;
+}
+
+.awards-trophy {
+  font-size: 55px;
+}
+
+.awards-final h3 {
+  color: #a47742;
+  font-size: 19px;
+}
+
+.awards-final p {
+  font-size: 14px;
+}
+
+.awards-final strong {
+  display: block;
+  margin-top: 15px;
+}
+
+@media (max-width: 380px) {
+  .awards-game {
+    padding: 12px;
+  }
+
+  .awards-grid {
+    gap: 8px;
+  }
+}
 }
 </style>
 </head>
@@ -928,7 +1044,33 @@ footer {
   </div>
 
 </div>
+<!-- GALA DE PREMIOS - DÍA 20 -->
+<div id="awardsGame" class="awards-game">
 
+  <div class="awards-header">🏆</div>
+  <h2>GALA DE PREMIOS</h2>
+  <p class="awards-subtitle">
+    Premios oficiales a la mejor novia del mundo.
+  </p>
+
+  <div class="awards-grid" id="awardsGrid"></div>
+
+  <div id="awardsFinal" class="awards-final" style="display:none;">
+    <div class="awards-trophy">🏆</div>
+    <h2>¡GRAN PREMIO FINAL!</h2>
+    <h3>MEJOR NOVIA DEL UNIVERSO</h3>
+    <p>
+      Tras una deliberación de aproximadamente cero segundos,
+      el jurado ha decidido que todos los premios son para ti.
+    </p>
+    <p>
+      No hay más candidatas y tampoco habrá futuras votaciones.
+      ¡Enhorabuena, princesa!
+    </p>
+    <strong>Tu niño te quiere muchísimo. 🤎</strong>
+  </div>
+
+</div>
     
     <div class="letter-icon" id="modalIcon">💌</div>
     <h2 id="modalTitle"></h2>
@@ -1128,13 +1270,20 @@ images: [
   icon: "🔐",
   codeGame: true
 },
+  // DÍA 20
+  {
+  title: "¡La gala de premios de nuestra relación! 🏆",
+  message: "🏛️ BIENVENIDA A LA GALA OFICIAL DE PREMIOS.\n\nDespués de estudiar detenidamente tu comportamiento como novia, este jurado ha decidido concederte varios reconocimientos muy especiales.\n\nPulsa en cada premio para descubrir qué título te llevas.\n\n¡Mucha suerte, aunque ya te adelanto que vas a ganarlos todos! JAJAJA. 🤎",
+  icon: "🏆",
+  awardsGame: true
+},
 ];
 
 const icons = [
   "💌","📸","🎁","💘","🎮","🎵",
   "🧸","💖","🤎","🎟️","🌍","🔮",
   "🤖","🏢","💅","🖼️","📍","🍫",
-  "🔐","✨","🎄","💗","💌","🎁"
+  "🔐","🏆","🎄","💗","💌","🎁"
 ];
 
 const calendar = document.getElementById("calendar");
@@ -1350,7 +1499,16 @@ if (surprise.codeGame) {
 } else {
   codeGame.style.display = "none";
 }
+// GALA DE PREMIOS - DÍA 20
+const awardsGame = document.getElementById("awardsGame");
 
+if (surprise.awardsGame) {
+  awardsGame.style.display = "block";
+  resetAwardsGame();
+} else {
+  awardsGame.style.display = "none";
+}
+  
 document.getElementById("overlay").classList.add("visible");
 }
   let museumImages = [];
@@ -1579,6 +1737,83 @@ function unlockSecretGift() {
   } else {
     feedback.textContent =
       "Código incorrecto. ¡Repasa las tres cifras, princesa! 🔐";
+  }
+}
+
+  // =================================
+// GALA DE PREMIOS - DÍA 20
+// =================================
+
+const relationshipAwards = [
+  {
+    icon: "😁",
+    name: "Mejor sonrisa",
+    description: "Para la niña que más me alegra los días. ¡Esa sonrisa es mi debilidad!"
+  },
+  {
+    icon: "😂",
+    name: "Reina de las tonterías",
+    description: "Por conseguir que me ría hasta cuando no debería. JAJAJA."
+  },
+  {
+    icon: "💋",
+    name: "Mejores besitos",
+    description: "Premio indiscutible. Aunque siempre voy a querer más."
+  },
+  {
+    icon: "🥰",
+    name: "Persona más achuchable",
+    description: "Por ser mi lugar favorito para dar y recibir abrazos."
+  },
+  {
+    icon: "💗",
+    name: "Novia más bonita",
+    description: "Por dentro y por fuera. Y no aceptamos reclamaciones."
+  }
+];
+
+let revealedAwards = [];
+
+function resetAwardsGame() {
+  revealedAwards = [];
+
+  const grid = document.getElementById("awardsGrid");
+  grid.innerHTML = "";
+
+  document.getElementById("awardsFinal").style.display = "none";
+
+  relationshipAwards.forEach((award, index) => {
+    const card = document.createElement("button");
+
+    card.className = "award-card";
+    card.innerHTML = `
+      <span class="award-icon">${award.icon}</span>
+      <span class="award-name">Premio ${index + 1}</span>
+      <span class="award-description">
+        <strong>${award.name}</strong><br>
+        ${award.description}
+      </span>
+    `;
+
+    card.addEventListener("click", () => {
+      revealAward(index, card);
+    });
+
+    grid.appendChild(card);
+  });
+}
+
+function revealAward(index, card) {
+  if (revealedAwards.includes(index)) return;
+
+  revealedAwards.push(index);
+  card.classList.add("revealed");
+
+  card.querySelector(".award-name").textContent =
+    relationshipAwards[index].name;
+
+  if (revealedAwards.length === relationshipAwards.length) {
+    document.getElementById("awardsFinal").style.display = "block";
   }
 }
   
