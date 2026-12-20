@@ -868,6 +868,124 @@ footer {
     gap: 8px;
   }
 }
+  
+.time-machine {
+  display: none;
+  width: 100%;
+  max-width: 420px;
+  margin: 20px auto;
+  padding: 18px;
+  box-sizing: border-box;
+  background: #fdf7ef;
+  border: 2px solid #e8d5bd;
+  border-radius: 20px;
+  text-align: center;
+  color: #76563c;
+}
+
+.time-machine-clock {
+  font-size: 55px;
+}
+
+.time-machine h2 {
+  color: #99744e;
+  font-size: 21px;
+}
+
+.time-machine p {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.time-destinations {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.time-destinations button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 15px;
+  border: 2px solid #e6d1b6;
+  border-radius: 14px;
+  background: #f4e7d6;
+  color: #76563c;
+  cursor: pointer;
+}
+
+.time-destinations button span {
+  font-size: 28px;
+}
+
+.time-destinations button strong {
+  font-size: 14px;
+}
+
+.time-destinations button small {
+  font-size: 12px;
+}
+
+.time-destinations button.completed {
+  background: #e5eddf;
+  border-color: #9eae8d;
+}
+
+.time-question,
+.time-final {
+  margin-top: 22px;
+  padding: 16px;
+  background: #f5e9d9;
+  border-radius: 15px;
+}
+
+.time-question h3 {
+  color: #99744e;
+}
+
+.time-question textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 2px solid #e6d1b6;
+  border-radius: 10px;
+  background: white;
+  font-family: inherit;
+  font-size: 14px;
+  resize: vertical;
+  color: #76563c;
+}
+
+.time-question button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 12px;
+  border: none;
+  border-radius: 10px;
+  background: #b58b69;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.time-final {
+  line-height: 1.7;
+}
+
+.time-final strong {
+  display: block;
+  margin-top: 15px;
+}
+
+@media (max-width: 480px) {
+  .time-machine {
+    padding: 13px;
+  }
+}
+
 }
 </style>
 </head>
@@ -1071,6 +1189,55 @@ footer {
   </div>
 
 </div>
+
+
+<div id="timeMachine" class="time-machine">
+  <div class="time-machine-clock">⏳</div>
+  <h2>ELIGE TU DESTINO</h2>
+  <p>Tenemos tres viajes pendientes...</p>
+
+  <div class="time-destinations">
+    <button onclick="openTimeQuestion(0)">
+      <span>⏪</span>
+      <strong>EL PASADO</strong>
+      <small>Un recuerdo nuestro</small>
+    </button>
+
+    <button onclick="openTimeQuestion(1)">
+      <span>⏸️</span>
+      <strong>EL PRESENTE</strong>
+      <small>Un momento para detener</small>
+    </button>
+
+    <button onclick="openTimeQuestion(2)">
+      <span>⏩</span>
+      <strong>EL FUTURO</strong>
+      <small>Un sueño por cumplir</small>
+    </button>
+  </div>
+
+  <div id="timeQuestion" class="time-question" style="display:none;">
+    <h3 id="timeQuestionTitle"></h3>
+    <p id="timeQuestionText"></p>
+
+    <textarea id="timeAnswer"
+      placeholder="Escribe aquí tu respuesta..."
+      rows="3"></textarea>
+
+    <button onclick="saveTimeAnswer()">Guardar respuesta 🤎</button>
+    <p id="timeFeedback"></p>
+  </div>
+
+  <div id="timeFinal" class="time-final" style="display:none;">
+    <div style="font-size:50px;">💗</div>
+    <h2>¡VIAJE COMPLETADO!</h2>
+    <p>Si pudiera viajar a cualquier momento de mi vida, volvería a todos aquellos en los que he estado contigo.</p>
+    <p>Y si pudiera elegir un destino para el futuro, sería seguir a tu lado.</p>
+    <strong>Mi viaje favorito siempre será contigo. 🤎</strong>
+  </div>
+</div>
+
+
     
     <div class="letter-icon" id="modalIcon">💌</div>
     <h2 id="modalTitle"></h2>
@@ -1277,6 +1444,7 @@ images: [
   icon: "🏆",
   awardsGame: true
 },
+  // DÍA 21
   {
     title: "¡HOY INVITA EL NICOLÁ! 🛍️",
   message: "¡HOY TIENES UN CAPRICHITO PENDIENTE!\n\nMi niña, hoy quiero que elijas algo que te guste muchísimo en Stradivarius.\n\nTienes un artículo totalmente gratis, ¡porque esta vez te invito!\n\nElige lo que quieras, que yo me encargo. Espero que disfrutes mucho de tu regalito, princesa. 🤎",
@@ -1284,6 +1452,7 @@ images: [
   image: "imagenes/dia21.png",
   caption: "Arzaaa ☺️",
 },
+  // DÍA 22
   {
   title: "Nuestra máquina del tiempo ⏳",
   message: "Hoy quiero proponerte un pequeño viaje en el tiempo.\n\nTenemos tres destinos: nuestro pasado, nuestro presente y nuestro futuro.\n\nPulsa en cada uno y descubre qué pregunta esconde. 🥰\n\n¿Preparada para viajar, princesa? 🤎",
@@ -1521,7 +1690,17 @@ if (surprise.awardsGame) {
 } else {
   awardsGame.style.display = "none";
 }
+
   
+const timeMachine = document.getElementById("timeMachine");
+
+if (surprise.timeMachine) {
+  timeMachine.style.display = "block";
+  resetTimeMachine();
+} else {
+  timeMachine.style.display = "none";
+}
+
 document.getElementById("overlay").classList.add("visible");
 }
   let museumImages = [];
@@ -1834,6 +2013,80 @@ function revealAward(index, card) {
     document.getElementById("awardsFinal").style.display = "block";
   }
 }
+
+  
+ // =================================
+ // MÁQUINA DEL TIEMPO - DÍA 22
+ // =================================
+
+const timeQuestions = [
+  {
+    title: "⏪ VIAJE AL PASADO",
+    question: "Si pudieras volver a vivir un solo momento de nuestra historia, ¿cuál elegirías y por qué?"
+  },
+  {
+    title: "⏸️ VIAJE AL PRESENTE",
+    question: "De todos los momentos que vivimos actualmente, ¿cuál te gustaría congelar para que durase para siempre?"
+  },
+  {
+    title: "⏩ VIAJE AL FUTURO",
+    question: "¿Cómo te imaginas nuestra vida dentro de 10 años? ¿Qué te gustaría que estuviéramos haciendo?"
+  }
+];
+
+let currentTimeQuestion = 0;
+let completedTimeQuestions = [];
+
+function resetTimeMachine() {
+  currentTimeQuestion = 0;
+  completedTimeQuestions = [];
+
+  document.getElementById("timeQuestion").style.display = "none";
+  document.getElementById("timeFinal").style.display = "none";
+  document.getElementById("timeAnswer").value = "";
+  document.getElementById("timeFeedback").textContent = "";
+
+  document.querySelectorAll(".time-destinations button")
+    .forEach(button => button.classList.remove("completed"));
+}
+
+function openTimeQuestion(index) {
+  if (completedTimeQuestions.includes(index)) return;
+
+  currentTimeQuestion = index;
+
+  const question = timeQuestions[index];
+
+  document.getElementById("timeQuestionTitle").textContent = question.title;
+  document.getElementById("timeQuestionText").textContent = question.question;
+  document.getElementById("timeAnswer").value = "";
+  document.getElementById("timeFeedback").textContent = "";
+  document.getElementById("timeQuestion").style.display = "block";
+}
+
+function saveTimeAnswer() {
+  const answer = document.getElementById("timeAnswer").value.trim();
+  const feedback = document.getElementById("timeFeedback");
+
+  if (!answer) {
+    feedback.textContent = "¡Escribe algo antes de continuar! 🥰";
+    return;
+  }
+
+  if (!completedTimeQuestions.includes(currentTimeQuestion)) {
+    completedTimeQuestions.push(currentTimeQuestion);
+  }
+
+  document.querySelectorAll(".time-destinations button")
+    [currentTimeQuestion].classList.add("completed");
+
+  document.getElementById("timeQuestion").style.display = "none";
+
+  if (completedTimeQuestions.length === 3) {
+    document.getElementById("timeFinal").style.display = "block";
+  }
+}
+
   
 createCalendar();
 
